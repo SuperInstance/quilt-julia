@@ -2,6 +2,8 @@
 
 > **Quilt as a multiple-dispatch system.** Julia was built on a bet: that the right way to write scientific code is to dispatch on the *types* of the arguments, not on the names of the functions. When you express the Quilt cell model in Julia, the cell kinds *become* the dispatch types. The reactive engine is not a runtime thing you walk — it is a type lattice the language already knows how to walk.
 
+> **Status:** this repo is a design essay. There is no Julia code here yet, only the sketches below, and they have not been compiled or run.
+
 <p align="center">
   <img src="assets/splash.png" alt="quilt-julia: the reactive engine is a type system" width="800">
 </p>
@@ -15,10 +17,8 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![version](https://img.shields.io/badge/version-0.1.0-orange.svg)](./Project.toml)
 [![julia](https://img.shields.io/badge/language-Julia-purple.svg)](https://julialang.org)
 [![dispatch](https://img.shields.io/badge/multiple--dispatch-native-blueviolet.svg)](#)
-[![scientific](https://img.shields.io/badge/scientific--computing-ready-green.svg)](#)
 
 ---
 
@@ -30,7 +30,7 @@ Julia was built by people who said: *what if the graph were the type system?* Wh
 
 Quilt in Julia is the version where cell kinds are abstract types, cell implementations are concrete types, and formula evaluation is a dispatch problem. You change a `ValueCell{Int}` from `3` to `4`, and Julia knows which `FormulaCell`s depend on it — because the dependency is encoded in the *type signature* of the formula.
 
-This repo is the polyformalism port of Quilt to Julia. The same model, expressed in the language that wanted the type system to be the runtime, and got it.
+This repo is the design for a polyformalism port of Quilt to Julia. The same model, expressed in the language that wanted the type system to be the runtime, and got it.
 
 ## ✦ The philosophy
 
@@ -170,7 +170,7 @@ Julia's JIT compiles the first time a method is called. A Quilt sheet with 1000 
 
 ## ✦ Deeper understanding
 
-After implementing Quilt in Julia, the following insights emerge:
+From thinking Quilt through in Julia, the following insights emerge:
 
 1. **The reactive engine is a type system.** Multiple dispatch is the reactive engine. The cell kind lattice is the dependency graph. Type parameters carry the dependencies. The compile-time cost is amortized over a million evaluations. The polyformalism insight: *the reactive engine is not a thing the language lacks; it is a thing the language already does*.
 
@@ -222,6 +222,8 @@ If you've ever wanted a reactive engine that is also a type system. If you've ev
 This is for you.
 
 Julia is the language that says: the runtime is not the place for the type system. The runtime is the place for *values*. The cell model is a system of types, and Julia is a language built for systems of types.
+
+For Quilt code that runs today, see [quilt](https://github.com/SuperInstance/quilt).
 
 ## ✦ License
 
